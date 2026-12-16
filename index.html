@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>咔嚓理发店 · 电推剪模拟器</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#134641">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='51'%3E💈%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="room" aria-hidden="true">
+  <div class="wall"></div>
+  <div class="mirror"></div>
+  <div class="pole left"></div><div class="pole right"></div>
+  <div id="shelf"></div>
+  <div class="counter"></div>
+</div>
+<header>
+  <div class="brand"><div class="seal" data-icon="cut"></div><div>咔嚓理发店<small>BUZZ BARBER CLUB</small></div></div>
+  <div class="prefs">
+    <button id="sound" aria-label="声音" title="声音"></button>
+    <button id="haptic" aria-label="振动" title="振动" data-icon="vibrate"></button>
+    <button id="help" aria-label="玩法说明" title="玩法说明" data-icon="help"></button>
+  </div>
+</header>
+<nav><button id="simulate" aria-pressed="true"><i data-icon="clip"></i>电推模拟</button><button id="challenge" aria-pressed="false"><i data-icon="paw"></i>理发挑战</button></nav>
+<main>
+<section id="toy">
+  <div id="device">
+    <div id="machine"></div>
+    <button id="power" aria-label="电源开关" aria-pressed="false"></button>
+    <button id="press" aria-label="按住模拟剃发"></button>
+  </div>
+  <div id="cue"><i></i><span>轻点电源键开机</span></div>
+</section>
+<section id="salon" hidden>
+  <div class="target"><div class="label"><b id="guest"></b><span id="progress"></span></div><div class="track"><div id="fill"></div></div></div>
+  <div class="playfield">
+    <canvas id="head" width="900" height="960" aria-label="拖动推子，修剪蓬松的头发"></canvas>
+    <div id="hand"></div>
+    <button id="next" hidden>下一位顾客</button>
+  </div>
+  <div id="task">按住拖动，给小客人理发</div>
+</section>
+</main>
+<footer>
+  <div class="panel">
+    <div id="colors" role="group" aria-label="机身颜色">
+      <button aria-label="樱桃红" data-color="red"></button><button aria-label="孔雀绿" data-color="green"></button><button aria-label="暗夜黑" data-color="black"></button>
+    </div>
+    <div id="speed" role="group" aria-label="转速"><button data-level="0">轻柔</button><button data-level="1">标准</button><button data-level="2">强劲</button></div>
+  </div>
+</footer>
+<div id="notice" role="status"></div>
+<dialog id="rules">
+  <h2>咔嚓理发店</h2>
+  <h3>电推模拟</h3><p>轻点机身电源键启动。按住机身模拟剃发，松开回到空转，再点电源键停止。键盘也可用空格开关、长按回车模拟剃发。</p>
+  <h3>理发挑战</h3><p>直接在小动物的头发上拖动推子，把长毛修到 95% 就能接待下一位。试试不同档位，留意经过长毛和短毛时的声音变化。</p>
+  <p id="support"></p>
+  <p>请先调低音量，在屏幕上体验即可，无需贴近头部或耳朵。</p>
+  <form method="dialog"><button>知道了</button></form>
+</dialog>
+<script src="clipper.js"></script><script src="decor.js"></script><script src="salon.js"></script><script src="app.js"></script>
+</body></html>
